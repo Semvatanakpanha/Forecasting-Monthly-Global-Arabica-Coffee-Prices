@@ -1,5 +1,16 @@
 # Presentation and individual defence | Group 2
 
+## Personal portfolio demonstration
+
+Use the [updated deck with notes](portfolio-slides.pptx) and [interactive study](https://sem-vatanakpanha-portfolio.vercel.app/projects/coffee). Credit the group’s A3 work and describe the use of AI in the README.
+
+1. Select **1Y**, then inspect January 2027. The log model adjusts once and assumes no drift. The median stays at 316.50 cents/lb; uncertainty increases as new shocks accumulate.
+2. Set the January order to 10,000 lb. Explain why a $31,650 median can still leave a buyer short of cash. The upper estimate is $39,280 before extras.
+3. Switch between validation and test at one month. Explain the trade-off: the log model has slightly better RMSE, while naïve has lower MAE. The later comparison was made after seeing outcomes.
+4. Select three months. Explain why 56 test targets are available: the December 2021 origin produces the first valid March 2022 forecast. Use notebook 05 to show how residual checks differ from interval coverage.
+
+## Original four-model presentation
+
 Use the speaker notes in [presentation.pptx](presentation.pptx). A possible 25-minute session is 10 minutes for slides, 4 for a live demo and 11 for individual questions. Adjust to the lecturer's confirmed timing. Each member should be able to explain the whole workflow and demonstrate their own verified work.
 
 ## Rehearse the demo

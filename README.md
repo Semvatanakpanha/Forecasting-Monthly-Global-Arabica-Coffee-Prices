@@ -1,11 +1,35 @@
-# Forecasting monthly global Arabica coffee prices
+# Arabica Index · Forecasting monthly global Arabica coffee prices
+
+**[Explore the interactive portfolio](https://sem-vatanakpanha-portfolio.vercel.app/projects/coffee)** · [Research report](docs/research.pdf) · [Slides](docs/portfolio-slides.pdf) · [PowerPoint with notes](docs/portfolio-slides.pptx) · [Notebook 05](notebooks/05_portfolio_study.ipynb)
+
+**Sem Vatanakpanha** · A personal extension of the Royal University of Phnom Penh TSA301 Group 2 project. Explore 419 monthly prices, export any chart range, compare models and calculate a purchasing budget. This is a dated case study using data through November 2026.
+
+## Portfolio edition · 30 December 2026
+
+For **10,000 lb in January 2027**, the model gives a median benchmark cost of **$31,650**. The upper estimate is **$39,280** before freight and local premiums. The model uses the last unexpected change in log price once. With no drift, each future month has the same median, while the uncertainty grows.
+
+| Month | Median (US cents/lb) | 95% prediction interval |
+|---|---:|---:|
+| December 2026 (nowcast) | 316.50 | 275.45–363.67 |
+| January 2027 | 316.50 | 255.02–392.80 |
+| February 2027 | 316.50 | 241.13–415.44 |
+
+The team’s `coffee-forecasting-A3.zip` motivated the additional damped Holt and log-ARIMA models, one-step RMSE selection, training residual checks and prediction intervals. This implementation compares **seven models** at three horizons and uses matching origins from December 2021 onward for the later comparisons. Because the later outcomes had already been seen, these results are **retrospective**. The [original four-model study](https://github.com/Semvatanakpanha/Forecasting-Monthly-Global-Arabica-Coffee-Prices/tree/1a5c68b94234e122091c155fbdff58e07312aff5) remains in the repository.
+
+Log-ARIMA(0,1,1) led on one-month validation RMSE (7.73). In the later period its one-month RMSE was 20.94 versus 21.00 for naïve, but naïve had lower MAE (15.54 versus 15.88). The log model’s nominal 95% interval covered 54/58 prices, with mean width 79.20 cents/lb. Every miss was above the upper bound.
+
+![Observed prices against one-month log-ARIMA forecasts and model intervals](results/extension/intervals.png)
+
+[Model code](notebooks/extension.py) · [Validation](results/extension/validation.csv) · [Matched test](results/extension/test.csv) · [Forecast](results/extension/forecasts.csv) · [Training diagnostics](results/extension/residual_diagnostics.csv) · [Reproduce both studies](#reproduce)
+
+## Original coursework · four models
 
 **TSA301 · Royal University of Phnom Penh · DSE Year 3, M2 · Group 2**  
 [Final report](docs/final_report.pdf) · [Slides](docs/presentation.pdf) · [PowerPoint with speaker notes](docs/presentation.pptx) · [Defence guide](docs/defence.md) · [Submission checklist](docs/checkpoint_checklist.md)
 
 How much should a roaster budget for green coffee over the next three monthly observations? We forecast the global **Other Mild Arabica monthly average, in US cents per pound**. The main purchasing and planning horizons are one and three months; two months fills in the budget path. Each value is a single month's price.
 
-## Purchasing outlook as of 30 December 2026
+### Original purchasing outlook as of 30 December 2026
 
 The last published observation in our update was November 2026, at 319.71 cents/lb. December is already underway, so its estimate is a nowcast. Horizons count monthly observations from November. Actual planning lead time depends on publication dates.
 
@@ -21,7 +45,7 @@ The last published observation in our update was November 2026, at 319.71 cents/
 
 The ranges use the 95th percentile of absolute historical forecast errors at each horizon. Ranges based on validation alone covered only 60–70% of test months. The displayed planning ranges pool validation and test errors **after** evaluation. Their future coverage is unknown. They are illustrative scenarios, with no guaranteed probability or maximum loss.
 
-## Data and method
+### Data and method
 
 **Source:** International Monetary Fund, Primary Commodity Prices, *Global price of Coffee, Other Mild Arabica* [PCOFFOTMUSDM], via [FRED, Federal Reserve Bank of St. Louis](https://fred.stlouisfed.org/series/PCOFFOTMUSDM). [Data documentation, attribution, terms and retrieval](data/README.md).
 
@@ -36,7 +60,7 @@ The original 418 monthly observations from January 1992 through October 2026 hav
 
 At each origin, issue all three steps before adding the next observed month. Histories expand from January 1992. A December 2021 origin can forecast March 2022 without January or February actuals. Longer horizons have fewer scored targets because the first origin is the month before each split and all targets must stay inside it. The exercise uses historical monthly observations with an assumed update after release; revised historical data and variable publication delays limit real-time conclusions.
 
-## Validation and selection
+### Original validation and selection
 
 Choose separately by horizon using MAE, then RMSE to 0.01 cent/lb, then simplicity. Absolute error translates directly to dollar deviations at fixed volume. RMSE gives extra weight to large misses. Cells show **MAE / RMSE** in US cents/lb.
 
@@ -49,7 +73,7 @@ Choose separately by horizon using MAE, then RMSE to 0.01 cent/lb, then simplici
 
 ARIMA models the next change using the last change. It reduces one-step validation MAE by 3.9% relative to naïve. SES estimates a weight close to one, effectively repeating the last price. Naïve has a smaller three-month MAE than ARIMA despite a slightly higher RMSE. The model order and horizon choices remain fixed throughout testing.
 
-## Held-out performance
+### Original held-out performance
 
 | Horizon | Method | Test MAE | Test RMSE | Mean actual − forecast | Validation range coverage |
 |---|---|---:|---:|---:|---:|
@@ -78,6 +102,9 @@ On Linux/macOS substitute `.venv/bin/python` for the Windows interpreter path. T
 2. [Implementation, validation and model choice](notebooks/02_models_and_validation.ipynb)
 3. [Final evaluation and diagnostics](notebooks/03_final_evaluation.ipynb)
 4. [Updated forecast and order budget](notebooks/04_future_forecast.ipynb)
+5. [Portfolio extension: seven candidates, matched comparisons and model intervals](notebooks/05_portfolio_study.ipynb)
+
+Notebook 05 writes `results/extension/`, including [coffee.json](results/extension/coffee.json), the data snapshot used by the interactive project in my Next.js portfolio. Review the dates, narrative and documents before updating the portfolio snapshot.
 
 [Forecasting functions](notebooks/forecasting.py) · [Chart code](notebooks/charts.py) · [Comparison](results/model_comparison.csv) · [Validation predictions](results/validation_predictions.csv) · [Test predictions](results/test_predictions.csv) · [Test scores](results/test_metrics.csv) · [October reconstruction](results/october_reconstruction.csv) · [Updated forecasts](results/forecasts.csv)
 
@@ -89,7 +116,7 @@ On Linux/macOS substitute `.venv/bin/python` for the Windows interpreter path. T
 | Phat Vandet | Unconfirmed | Problem and procurement decision |
 | You Phatyuth | Unconfirmed | Data provenance and schema |
 | Mat Rosavy | Unconfirmed | Timestamp audit, split and training EDA |
-| Sem Vatanakpanha | Unconfirmed | Baselines and validation figures |
+| Sem Vatanakpanha | [@Semvatanakpanha](https://github.com/Semvatanakpanha) | Baselines and validation figures |
 
 [Proposal](docs/project_proposal.md) · [Contributions and review record](docs/team_contributions.md)
 
@@ -99,4 +126,6 @@ On Linux/macOS substitute `.venv/bin/python` for the Windows interpreter path. T
 - Hyndman & Athanasopoulos, [Forecasting: Principles and Practice, 3rd ed.](https://otexts.com/fpp3/toolbox.html), especially accuracy and time series cross-validation.
 - Statsmodels: [ARIMA](https://www.statsmodels.org/stable/generated/statsmodels.tsa.arima.model.ARIMA.html), [smoothing](https://www.statsmodels.org/stable/examples/notebooks/generated/exponential_smoothing.html) and [Ljung–Box](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html).
 - TSA301 M2 project guide v5 and Final Project Completion Workshop, RUPP.
+- Artwork adapted and recolored from [Köhler’s Medizinal-Pflanzen, plate 189](https://commons.wikimedia.org/wiki/File:Coffea_arabica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-189_(cropped).jpg), public domain.
+- The AI assistant also implemented and tested the portfolio website and the follow-up comparison, adapted the illustration and prepared the portfolio report and slides. The team’s additional methods are credited above. Team review of this extension has not been documented.
 - The original group record acknowledged AI help with documentation and code checks. An OpenAI assistant also helped prepare and execute the extended modelling pipeline, retrieve the November update, verify outputs and draft the documentation, report, slides and defence materials. Students are responsible for reviewing, explaining and accurately attributing their work.

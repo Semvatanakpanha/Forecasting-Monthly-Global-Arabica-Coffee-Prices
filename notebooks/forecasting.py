@@ -34,6 +34,8 @@ def predict(history, name):
         return y[-12:-9].copy()
     if name == 'SES':
         fit = SimpleExpSmoothing(y, initialization_method='estimated').fit(optimized=True)
+        if not fit.mle_retvals.success:
+            raise RuntimeError(f'SES failed to converge with {len(y)} observations')
     elif name == 'ARIMA(1,1,0)':
         fit = ARIMA(y, order=(1, 1, 0), trend='n').fit()
         if not fit.mle_retvals['converged']:
