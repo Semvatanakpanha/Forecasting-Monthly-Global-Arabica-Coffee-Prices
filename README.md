@@ -1,6 +1,6 @@
 # Arabica Index · Forecasting monthly global Arabica coffee prices
 
-**[Explore the interactive portfolio](https://sem-vatanakpanha-portfolio.vercel.app/projects/coffee)** · [Research report](docs/research.pdf) · [Slides](docs/portfolio-slides.pdf) · [PowerPoint with notes](docs/portfolio-slides.pptx) · [Notebook 05](notebooks/05_portfolio_study.ipynb)
+**[Open the live dashboard](https://sem-vatanakpanha-portfolio.vercel.app/arabica)** · [Project history](https://sem-vatanakpanha-portfolio.vercel.app/projects/coffee) · [Research report](docs/research.pdf) · [Slides](docs/portfolio-slides.pdf) · [PowerPoint with notes](docs/portfolio-slides.pptx) · [Notebook 05](notebooks/05_portfolio_study.ipynb)
 
 **Sem Vatanakpanha** · A personal extension of the Royal University of Phnom Penh TSA301 Group 2 project. Explore 419 monthly prices, export any chart range, compare models and calculate a purchasing budget. This is a dated case study using data through November 2026.
 
@@ -105,6 +105,8 @@ On Linux/macOS substitute `.venv/bin/python` for the Windows interpreter path. T
 5. [Portfolio extension: seven candidates, matched comparisons and model intervals](notebooks/05_portfolio_study.ipynb)
 
 Notebook 05 writes `results/extension/`, including [coffee.json](results/extension/coffee.json), the data snapshot used by the interactive project in my Next.js portfolio. Review the dates, narrative and documents before updating the portfolio snapshot.
+
+For the dashboard, run `python notebooks/export_demo.py` after notebook 05. It refits all seven models at every monthly cutoff from December 2021 to November 2026 using only observations through that cutoff. [replay.json](results/extension/replay.json) includes three steps per model even when the actual price is unknown. This exploratory replay is separate from the matched three-model comparison. The demo uses precomputed forecasts; saved order estimates stay in the visitor’s browser.
 
 [Forecasting functions](notebooks/forecasting.py) · [Chart code](notebooks/charts.py) · [Comparison](results/model_comparison.csv) · [Validation predictions](results/validation_predictions.csv) · [Test predictions](results/test_predictions.csv) · [Test scores](results/test_metrics.csv) · [October reconstruction](results/october_reconstruction.csv) · [Updated forecasts](results/forecasts.csv)
 
